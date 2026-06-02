@@ -1,0 +1,47 @@
+# Model weights and GGUF files
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# llama.cpp build
+llama.cpp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Eval frameworks (cloned repos)
+evals/evalplus/
+evals/LiveCodeBench/
+evals/bigcode-evaluation-harness/
+evals/gorilla/
+evals/lm-evaluation-harness/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# HuggingFace cache
+.cache/

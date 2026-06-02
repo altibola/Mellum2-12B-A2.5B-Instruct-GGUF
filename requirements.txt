@@ -1,0 +1,18 @@
+# Model download
+huggingface-hub>=0.25.0
+
+# vLLM inference server (for evals)
+vllm>=0.8.0
+
+# Eval frameworks (installed separately via evals/setup_evals.sh)
+# evalplus
+# livecodebench
+# bigcode-evaluation-harness
+# gorilla-bfcl
+
+# Utilities
+torch>=2.4.0
+transformers>=4.50.0
+sentencepiece
+protobuf
+numpy
