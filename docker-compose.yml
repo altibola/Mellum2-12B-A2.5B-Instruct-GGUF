@@ -1,0 +1,43 @@
+# =============================================================================
+# Mellum2 GGUF Quantization — Docker Compose
+# =============================================================================
+#
+# Usage:
+#   docker compose run quantize              # Full pipeline
+#   docker compose run quantize download     # Download only
+#   docker compose run quantize convert      # Convert only
+#   docker compose run quantize quantize     # Quantize only
+#   docker compose run quantize shell        # Interactive shell
+#
+# With HF token:
+#   HF_TOKEN=hf_xxx docker compose run quantize
+#
+# =============================================================================
+
+services:
+  quantize:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      # Models persist on host — survives container removal
+      - ./models:/workspace/models
+      # Optional: cache HuggingFace downloads across runs
+      - mellum2-hf-cache:/workspace/.cache/huggingface
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    # 32GB RAM recommended for F16 conversion
+    deploy:
+      resources:
+        limits:
+          memory: 32G
+    # Override default command by appending args:
+    #   docker compose run quantize download
+    #   docker compose run quantize quantize
+    #   docker compose run quantize shell
+    stdin_open: true
+    tty: true
+
+volumes:
+  mellum2-hf-cache:
+    driver: local

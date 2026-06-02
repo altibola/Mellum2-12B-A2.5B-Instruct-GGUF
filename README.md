@@ -46,13 +46,38 @@ See [evals/expected_results.md](evals/expected_results.md) for detailed per-lang
 - **~32GB RAM** (for conversion)
 - **GPU** (optional, for faster inference during evals)
 
-### 1. Download the Model
+### 🐳 Option A: Docker (Recommended — no local dependencies)
+
+```bash
+# Full pipeline (download → convert → quantize → verify)
+docker compose run quantize
+
+# With HuggingFace token (for gated models)
+HF_TOKEN=hf_xxx docker compose run quantize
+
+# Run individual steps
+docker compose run quantize download
+docker compose run quantize convert
+docker compose run quantize quantize
+docker compose run quantize verify
+
+# Interactive shell for debugging
+docker compose run quantize shell
+```
+
+GGUFs are saved to `./models/` on your host via volume mount.
+
+---
+
+### 🔧 Option B: Manual (local install)
+
+#### 1. Download the Model
 
 ```bash
 ./scripts/01_download_model.sh
 ```
 
-### 2. Setup llama.cpp
+#### 2. Setup llama.cpp
 
 ```bash
 ./scripts/02_setup_llama_cpp.sh
@@ -60,13 +85,13 @@ See [evals/expected_results.md](evals/expected_results.md) for detailed per-lang
 
 > **Note:** This script handles the llama.cpp PR [#23966](https://github.com/ggml-org/llama.cpp/pull/23966) which adds Mellum2 architecture support. If the PR has been merged, it will use the main branch automatically.
 
-### 3. Convert to GGUF (F16)
+#### 3. Convert to GGUF (F16)
 
 ```bash
 ./scripts/03_convert_to_gguf.sh
 ```
 
-### 4. Quantize
+#### 4. Quantize
 
 ```bash
 ./scripts/04_quantize.sh
@@ -76,7 +101,7 @@ This produces two quantized files:
 - `models/Mellum2-12B-A2.5B-Instruct-Q8_0.gguf` (~12-13 GB)
 - `models/Mellum2-12B-A2.5B-Instruct-Q4_K_M.gguf` (~6-7 GB)
 
-### 5. Verify
+#### 5. Verify
 
 ```bash
 ./scripts/05_verify_model.sh

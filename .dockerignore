@@ -1,0 +1,21 @@
+# Don't send these to the Docker build context
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+llama.cpp/
+.git/
+.venv/
+venv/
+__pycache__/
+*.log
+.cache/
+evals/evalplus/
+evals/LiveCodeBench/
+evals/bigcode-evaluation-harness/
+evals/gorilla/
+evals/lm-evaluation-harness/
+evals/results/
+evals/.venv/
